@@ -12,11 +12,7 @@ import matplotlib.pyplot as plt
 
 
 # ==========================================
-# 1. CẤU HÌNH TRANG WEB
-# ==========================================
-
-# ==========================================
-# 2. THIẾT LẬP GIAO DIỆN
+# 1. THIẾT LẬP GIAO DIỆN
 # ==========================================
 
 st.markdown("""
@@ -85,17 +81,72 @@ div[data-testid="stMetricValue"] {
     font-weight: 700;
 }
 
-/* SIDEBAR */
+/* ==========================================
+   SIDEBAR - SỬA LỖI TRẮNG CHỮ
+   ========================================== */
 
-section[data-testid="stSidebar"] {
-    background-color: #FFFFFF;
-    border-right: 1px solid #E2E8F0;
+section[data-testid="stSidebar"],
+section[data-testid="stSidebar"] > div,
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    background-color: #F5F7FA !important;
+    color: #17365D !important;
 }
+
+/* Toàn bộ văn bản trong sidebar */
+
+section[data-testid="stSidebar"] * {
+    color: #17365D !important;
+    -webkit-text-fill-color: #17365D !important;
+}
+
+/* Tiêu đề và nội dung Markdown */
 
 section[data-testid="stSidebar"] h1,
 section[data-testid="stSidebar"] h2,
-section[data-testid="stSidebar"] h3 {
-    color: #17365D;
+section[data-testid="stSidebar"] h3,
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] span,
+section[data-testid="stSidebar"] small {
+    color: #17365D !important;
+}
+
+/* Selectbox */
+
+section[data-testid="stSidebar"] [data-baseweb="select"],
+section[data-testid="stSidebar"] [data-baseweb="select"] * {
+    background-color: #FFFFFF !important;
+    color: #17365D !important;
+    -webkit-text-fill-color: #17365D !important;
+}
+
+/* Input và Textarea */
+
+section[data-testid="stSidebar"] input,
+section[data-testid="stSidebar"] textarea {
+    background-color: #FFFFFF !important;
+    color: #17365D !important;
+    -webkit-text-fill-color: #17365D !important;
+}
+
+/* Slider */
+
+section[data-testid="stSidebar"] [data-testid="stSlider"],
+section[data-testid="stSidebar"] [data-testid="stSlider"] * {
+    color: #17365D !important;
+}
+
+/* Radio */
+
+section[data-testid="stSidebar"] [data-testid="stRadio"],
+section[data-testid="stSidebar"] [data-testid="stRadio"] * {
+    color: #17365D !important;
+}
+
+/* Đường viền sidebar */
+
+section[data-testid="stSidebar"] {
+    border-right: 1px solid #E2E8F0 !important;
 }
 
 /* NÚT BẤM */
@@ -125,7 +176,7 @@ hr {
 
 
 # ==========================================
-# 3. ĐỌC VÀ XỬ LÝ DỮ LIỆU
+# 2. ĐỌC VÀ XỬ LÝ DỮ LIỆU
 # ==========================================
 
 @st.cache_data
@@ -141,19 +192,13 @@ def doc_du_lieu():
         "Giá 4", "Giá 5", "Giá 6", "Giá 7"
     ]
 
-    # Chuyển dữ liệu thành dạng số
-
     for cot in du_lieu.columns:
         du_lieu[cot] = pd.to_numeric(
             du_lieu[cot],
             errors="coerce"
         )
 
-    # Loại bỏ các dòng không hợp lệ
-
     du_lieu = du_lieu.dropna().reset_index(drop=True)
-
-    # Tạo cột số thứ tự quan sát
 
     du_lieu.insert(
         0,
@@ -184,7 +229,7 @@ if data.empty:
 
 
 # ==========================================
-# 4. KHAI BÁO CÁC CỘT GIÁ VÀ MÀU SẮC
+# 3. KHAI BÁO CÁC CỘT GIÁ VÀ MÀU SẮC
 # ==========================================
 
 price_columns = [
@@ -204,7 +249,7 @@ bang_mau_cot_gia = {
 
 
 # ==========================================
-# 5. TIÊU ĐỀ DASHBOARD
+# 4. TIÊU ĐỀ DASHBOARD
 # ==========================================
 
 st.markdown(
@@ -232,7 +277,7 @@ st.divider()
 
 
 # ==========================================
-# 6. KIỂM TRA DỮ LIỆU
+# 5. KIỂM TRA DỮ LIỆU
 # ==========================================
 
 st.markdown("### THÔNG TIN DỮ LIỆU")
@@ -258,7 +303,7 @@ st.success("Đọc dữ liệu thành công!")
 
 
 # ==========================================
-# 7. BẢNG ĐIỀU KHIỂN TƯƠNG TÁC
+# 6. BẢNG ĐIỀU KHIỂN TƯƠNG TÁC
 # ==========================================
 
 st.divider()
@@ -287,8 +332,6 @@ with col_control2:
     )
 
 
-# Lọc dữ liệu theo khoảng quan sát
-
 du_lieu_loc = data[
     (data["Quan sát"] >= observation_range[0]) &
     (data["Quan sát"] <= observation_range[1])
@@ -296,7 +339,7 @@ du_lieu_loc = data[
 
 
 # ==========================================
-# 8. NĂM THẺ KPI
+# 7. NĂM THẺ KPI
 # ==========================================
 
 st.markdown(
@@ -355,7 +398,7 @@ kpi5.metric(
 
 
 # ==========================================
-# 9. BẢNG DỮ LIỆU
+# 8. BẢNG DỮ LIỆU
 # ==========================================
 
 st.divider()
@@ -381,7 +424,7 @@ st.dataframe(
 
 
 # ==========================================
-# 10. BIỂU ĐỒ PHÂN TÍCH CỘT GIÁ ĐƯỢC CHỌN
+# 9. BIỂU ĐỒ PHÂN TÍCH CỘT GIÁ ĐƯỢC CHỌN
 # ==========================================
 
 st.divider()
@@ -446,9 +489,7 @@ ax.grid(
 ax.spines["top"].set_visible(False)
 ax.spines["right"].set_visible(False)
 
-ax.legend(
-    frameon=True
-)
+ax.legend(frameon=True)
 
 fig.tight_layout()
 
@@ -457,7 +498,7 @@ plt.close(fig)
 
 
 # ==========================================
-# 11. BIỂU ĐỒ SO SÁNH 7 CỘT GIÁ
+# 10. BIỂU ĐỒ SO SÁNH 7 CỘT GIÁ
 # ==========================================
 
 st.divider()
@@ -502,11 +543,7 @@ ax1.set_title(
 ax1.set_xlabel("Số thứ tự quan sát")
 ax1.set_ylabel("Giá trị")
 
-ax1.grid(
-    True,
-    linestyle="--",
-    alpha=0.2
-)
+ax1.grid(True, linestyle="--", alpha=0.2)
 
 ax1.spines["top"].set_visible(False)
 ax1.spines["right"].set_visible(False)
@@ -584,11 +621,7 @@ ax2.set_title(
 ax2.set_xlabel("Số thứ tự quan sát")
 ax2.set_ylabel("Chỉ số chuẩn hóa")
 
-ax2.grid(
-    True,
-    linestyle="--",
-    alpha=0.2
-)
+ax2.grid(True, linestyle="--", alpha=0.2)
 
 ax2.spines["top"].set_visible(False)
 ax2.spines["right"].set_visible(False)
@@ -618,7 +651,7 @@ plt.close(fig2)
 
 
 # ==========================================
-# 12. GHI CHÚ PHÂN TÍCH
+# 11. GHI CHÚ PHÂN TÍCH
 # ==========================================
 
 st.divider()
