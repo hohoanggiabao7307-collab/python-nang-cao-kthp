@@ -72,3 +72,35 @@ else:
         st.exception(exc)
     finally:
         os.chdir(old_cwd)
+
+# Điều chỉnh màu thanh bên theo nội dung đang mở.
+# Nội dung 2 tự đặt sidebar nền trắng, vì vậy cần đổi màu chữ sang xanh đậm
+# và đặt CSS sau khi chạy ứng dụng con để tránh xung đột thứ tự CSS.
+if muc == "Nội dung 2 – Dashboard giá cổ phiếu":
+    st.markdown("""
+    <style>
+    section[data-testid="stSidebar"],
+    section[data-testid="stSidebar"] > div {
+        background-color: #FFFFFF !important;
+        border-right: 1px solid #E2E8F0;
+    }
+    section[data-testid="stSidebar"] * {
+        color: #17365D !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label,
+    section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] {
+        color: #17365D !important;
+    }
+    section[data-testid="stSidebar"] input,
+    section[data-testid="stSidebar"] textarea,
+    section[data-testid="stSidebar"] select {
+        color: #17365D !important;
+        background-color: #FFFFFF !important;
+    }
+    section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+    section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+        color: #17365D !important;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+
